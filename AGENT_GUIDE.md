@@ -2,16 +2,16 @@
 
 > Machine-readable specification for AI coding agents building custom web apps for the `rohan.run.place` firm ecosystem.
 
-## 1. Mandatory CDN Imports
+## 1. Mandatory CDN / Host Imports
 
-Always include **RunUI** via CDN in the `<head>` and before `</body>`:
+Always include **RunUI** in `<head>` and before `</body>`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.css">
-<script src="https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.js" defer></script>
+<link rel="stylesheet" href="https://ui.rohan.run.place/run-ui.css">
+<script src="https://ui.rohan.run.place/run-ui.js" defer></script>
 ```
 
-*(Fallback GitHub Pages URL: `https://r04nx.github.io/run-ui/run-ui.css`)*
+*(Fallback jsDelivr CDN: `https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.css`)*
 
 ## 2. Hard Design Rules (Do Not Violate)
 

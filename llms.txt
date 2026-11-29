@@ -3,8 +3,9 @@
 > Firm-wide enterprise UI framework for rohan.run.place web apps, inheriting the light royal-blue design system from the Auth portal, 2FA Settings, and MyApps launcher.
 
 ## Docs & Assets
-- [Agent Guide (Start Here)](https://raw.githubusercontent.com/r04nx/run-ui/main/AGENT_GUIDE.md): Complete rules, HTML templates, and class reference for AI agents.
-- [Design Tokens JSON](https://raw.githubusercontent.com/r04nx/run-ui/main/tokens.json): Exact colors, typography, and radii.
-- [CSS CDN](https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.css): Zero-dependency stylesheet.
-- [JS CDN](https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.js): Toast, grid filtering, and clipboard helpers.
-- [Live Component Gallery](https://r04nx.github.io/run-ui/): Interactive human documentation.
+- [Live Component Gallery](https://ui.rohan.run.place/): Interactive human documentation & visual reference.
+- [Agent Guide (Start Here)](https://ui.rohan.run.place/AGENT_GUIDE.md): Complete rules, HTML templates, and class reference for AI agents.
+- [Design Tokens JSON](https://ui.rohan.run.place/tokens.json): Exact colors, typography, and radii.
+- [CSS](https://ui.rohan.run.place/run-ui.css): Zero-dependency stylesheet (jsDelivr mirror: `https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.css`).
+- [JS](https://ui.rohan.run.place/run-ui.js): Toast, modal, tab, grid filtering, and clipboard helpers.
+- [GitHub Repo](https://github.com/r04nx/run-ui): Source repository.
