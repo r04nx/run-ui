@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RunUI — Firm-Wide Design System & Component Gallery</title>
+  <link rel="stylesheet" href="./run-ui.css">
+  <style>
+    .swatch { height: 42px; border-radius: var(--rui-radius); border: 1px solid var(--rui-border); margin-bottom: 6px; }
+    .doc-section { margin-bottom: 28px; scroll-margin-top: 80px; }
+    .code-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #0f172a; color: #e2e8f0; padding: 10px 14px;
+      border-radius: var(--rui-radius); font-size: 0.78rem; overflow-x: auto;
+    }
+    .code-bar code { white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Standard Portal White Navbar -->
+  <header class="rui-navbar">
+    <a class="rui-brand" href="#">
+      <div class="rui-brand-logo">R</div>
+      <div>
+        <h1 class="rui-brand-title">RunUI Design System</h1>
+        <p class="rui-brand-sub"><span class="rui-dot rui-dot-success"></span> v1.0 · rohan.run.place</p>
+      </div>
+    </a>
+    <div class="rui-nav-actions">
+      <div class="rui-user-badge">
+        <div class="rui-avatar">R</div>
+        <div>
+          <div class="rui-user-name">rohan</div>
+          <div class="rui-user-role">Firm Admin</div>
+        </div>
+      </div>
+      <a class="rui-btn rui-btn-secondary rui-btn-sm" href="./AGENT_GUIDE.md">Agent Docs</a>
+      <button class="rui-btn rui-btn-primary rui-btn-sm" onclick="RunUI.openModal('#demoModal')">Open Modal</button>
+    </div>
+  </header>
+
+  <div class="rui-shell">
+    <!-- Left Sidebar (2FA Settings Pattern) -->
+    <aside class="rui-sidebar">
+      <div class="rui-sidebar-title">Components</div>
+      <a class="rui-nav-item active" href="#tokens">Colors &amp; Backgrounds</a>
+      <a class="rui-nav-item" href="#navbars">Navbars &amp; Shells</a>
+      <a class="rui-nav-item" href="#buttons">Buttons &amp; Badges</a>
+      <a class="rui-nav-item" href="#inputs">All Input Fields</a>
+      <a class="rui-nav-item" href="#charts">KPIs &amp; Graphs</a>
+      <a class="rui-nav-item" href="#apps">MyApps Grid</a>
+      <a class="rui-nav-item" href="#tables">Tables &amp; Alerts</a>
+      <a class="rui-nav-item" href="#auth">Auth Split Card</a>
+    </aside>
+
+    <!-- Main Gallery -->
+    <main>
+      <div class="rui-breadcrumb">
+        <span>RunUI</span><span class="sep">/</span><strong>Component Gallery</strong>
+      </div>
+
+      <!-- CDN Quickstart -->
+      <section class="rui-card doc-section">
+        <div class="rui-card-header">
+          <div>
+            <h2 class="rui-card-title">CDN Quickstart</h2>
+            <p class="rui-card-subtitle">Minimal curved edges (6px–8px), Plus Jakarta Sans + Inter, compact enterprise light theme.</p>
+          </div>
+          <button class="rui-btn rui-btn-secondary rui-btn-sm" onclick="RunUI.copy('<link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.css&quot;>\n<script src=&quot;https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.js&quot; defer></script>')">Copy CDN</button>
+        </div>
+        <div class="code-bar">
+          <code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/r04nx/run-ui@main/run-ui.css"&gt;</code>
+        </div>
+      </section>
+
+      <!-- Colors & Backgrounds -->
+      <section id="tokens" class="rui-card doc-section">
+        <div class="rui-card-header">
+          <div>
+            <h2 class="rui-card-title">Color Palette &amp; Backgrounds</h2>
+            <p class="rui-card-subtitle">Inherited from Auth, 2FA Settings, and MyApps launcher.</p>
+          </div>
+          <span class="rui-badge rui-badge-primary">Light Theme</span>
+        </div>
+        <div class="rui-grid-3">
+          <div><div class="swatch" style="background:#f8fafc"></div><div class="rui-user-name">Page BG</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#f8fafc · --rui-bg</div></div>
+          <div><div class="swatch" style="background:#ffffff"></div><div class="rui-user-name">Surface / Card</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#ffffff · --rui-surface</div></div>
+          <div><div class="swatch" style="background:#f1f5f9"></div><div class="rui-user-name">Subtle Surface</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#f1f5f9 · --rui-surface-subtle</div></div>
+          <div><div class="swatch" style="background:#2563eb"></div><div class="rui-user-name">Primary Royal Blue</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#2563eb · --rui-primary</div></div>
+          <div><div class="swatch" style="background:#16a34a"></div><div class="rui-user-name">Success</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#16a34a · --rui-success</div></div>
+          <div><div class="swatch" style="background:#dc2626"></div><div class="rui-user-name">Danger</div><div class="rui-mono rui-text-muted" style="font-size:.75rem">#dc2626 · --rui-danger</div></div>
+        </div>
+      </section>
+
+      <!-- Navbars Preview -->
+      <section id="navbars" class="rui-card doc-section">
+        <div class="rui-card-header">
+          <h2 class="rui-card-title">Settings Royal Blue Navbar (.rui-navbar-brand)</h2>
+        </div>
+        <div class="rui-navbar rui-navbar-brand" style="position:static; border-radius:var(--rui-radius);">
+          <div class="rui-brand">
+            <div class="rui-brand-logo">2FA</div>
+            <div>
+              <div class="rui-brand-title">Account &amp; Security Settings</div>
+              <div class="rui-brand-sub">Two-Factor Authentication</div>
+            </div>
+          </div>
+          <button class="rui-btn rui-btn-sm" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28);">Back to Portal</button>
+        </div>
+      </section>
+
+      <!-- Buttons, Badges & Tabs -->
+      <section id="buttons" class="rui-card doc-section">
+        <div class="rui-card-header">
+          <h2 class="rui-card-title">Buttons, Badges &amp; Tabs</h2>
+        </div>
+        <div class="rui-flex rui-gap-2 rui-mb-4" style="flex-wrap:wrap;">
+          <button class="rui-btn rui-btn-primary" onclick="RunUI.toast('Primary action triggered')">Primary</button>
+          <button class="rui-btn rui-btn-secondary">Secondary</button>
+          <button class="rui-btn">Default</button>
+          <button class="rui-btn rui-btn-ghost">Ghost</button>
+          <button class="rui-btn rui-btn-danger">Danger</button>
+          <button class="rui-btn rui-btn-primary rui-btn-sm">Compact SM</button>
+          <button class="rui-btn rui-btn-primary" disabled>Disabled</button>
+        </div>
+        <div class="rui-flex rui-gap-2 rui-mb-4" style="flex-wrap:wrap;">
+          <span class="rui-badge rui-badge-primary"><span class="rui-dot"></span> Primary</span>
+          <span class="rui-badge rui-badge-success"><span class="rui-dot rui-dot-success"></span> Healthy</span>
+          <span class="rui-badge rui-badge-warning"><span class="rui-dot rui-dot-warning"></span> Degraded</span>
+          <span class="rui-badge rui-badge-danger"><span class="rui-dot rui-dot-danger"></span> Offline</span>
+          <span class="rui-badge rui-badge-neutral">Neutral</span>
+        </div>
+        <div class="rui-tabs" id="demoTabs">
+          <button class="rui-tab active" data-tab="t1">Overview</button>
+          <button class="rui-tab" data-tab="t2">Security</button>
+          <button class="rui-tab" data-tab="t3">Audit Log</button>
+        </div>
+        <div data-tab-panel="t1" class="rui-text-muted" style="font-size:.84rem;">Tab 1 content: Active overview panel.</div>
+        <div data-tab-panel="t2" class="rui-text-muted" style="font-size:.84rem;display:none;">Tab 2 content: TOTP &amp; WebAuthn configuration.</div>
+        <div data-tab-panel="t3" class="rui-text-muted" style="font-size:.84rem;display:none;">Tab 3 content: Recent sign-in events.</div>
+      </section>
+
+      <!-- All Input Fields -->
+      <section id="inputs" class="rui-card doc-section">
+        <div class="rui-card-header">
+          <div>
+            <h2 class="rui-card-title">All Input Fields &amp; Form Controls</h2>
+            <p class="rui-card-subtitle">Compact, uniform 6px border radius with Royal Blue focus rings.</p>
+          </div>
+        </div>
+        <div class="rui-grid-2">
+          <div class="rui-field">
+            <label class="rui-label">Text Input</label>
+            <input class="rui-input" type="text" placeholder="e.g. a1-agent">
+          </div>
+          <div class="rui-field">
+            <label class="rui-label">Email Input</label>
+            <input class="rui-input" type="email" placeholder="rohan@rohan.run.place">
+          </div>
+          <div class="rui-field">
+            <label class="rui-label">Password Input</label>
+            <input class="rui-input" type="password" value="secret123">
+          </div>
+          <div class="rui-field">
+            <label class="rui-label">Select Dropdown</label>
+            <select class="rui-select">
+              <option>admins</option>
+              <option>ai-dev-core</option>
+              <option>apps-all</option>
+            </select>
+          </div>
+          <div class="rui-field">
+            <label class="rui-label">Number &amp; Date</label>
+            <div class="rui-flex rui-gap-2">
+              <input class="rui-input" type="number" value="4096" style="max-width:110px">
+              <input class="rui-input" type="date" value="2026-11-29">
+            </div>
+          </div>
+          <div class="rui-field">
+            <label class="rui-label">Input Group + Action</label>
+            <div class="rui-input-group">
+              <input class="rui-input" type="url" value="https://opencode.rohan.run.place">
+              <button class="rui-btn rui-btn-primary" onclick="RunUI.copy('https://opencode.rohan.run.place')">Copy</button>
+            </div>
+          </div>
+          <div class="rui-field">
+            <label class="rui-label">Validation Error State</label>
+            <input class="rui-input rui-input-error" type="text" value="invalid-host">
+            <div class="rui-help-error">Hostname must end with .rohan.run.place</div>
+          </div>
+          <div class="rui-field">
+            <label class="rui-label">File Upload &amp; Range</label>
+            <input class="rui-input" type="file" style="padding:6px 10px; margin-bottom:8px;">
+            <input class="rui-range" type="range" min="0" max="100" value="65">
+          </div>
+        </div>
+        <div class="rui-field">
+          <label class="rui-label">Textarea</label>
+          <textarea class="rui-textarea" rows="2" placeholder="Enter notes or policy rules..."></textarea>
+        </div>
+        <div class="rui-grid-3">
+          <div>
+            <div class="rui-label">Checkboxes</div>
+            <label class="rui-check-row"><input type="checkbox" checked> Require 2FA</label>
+            <label class="rui-check-row"><input type="checkbox"> Allow Client Cert</label>
+          </div>
+          <div>
+            <div class="rui-label">Radio Group</div>
+            <label class="rui-check-row"><input type="radio" name="env" checked> Production (a1)</label>
+            <label class="rui-check-row"><input type="radio" name="env"> Staging</label>
+          </div>
+          <div>
+            <div class="rui-label">Toggle Switches</div>
+            <label class="rui-switch rui-mb-4"><input type="checkbox" checked><span class="rui-switch-track"></span> Auto-provision</label>
+            <label class="rui-switch"><input type="checkbox"><span class="rui-switch-track"></span> Maintenance mode</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPIs & Graphs -->
+      <section id="charts" class="rui-card doc-section">
+        <div class="rui-card-header">
+          <h2 class="rui-card-title">KPI Stat Cards, Graphs &amp; Progress Bars</h2>
+        </div>
+        <div class="rui-kpi-grid rui-mb-4">
+          <div class="rui-kpi-card">
+            <div class="rui-kpi-label">Active Services</div>
+            <div class="rui-kpi-value">18 / 18</div>
+            <div class="rui-kpi-meta"><span class="rui-badge rui-badge-success">100% Up</span></div>
+          </div>
+          <div class="rui-kpi-card">
+            <div class="rui-kpi-label">Avg Latency</div>
+            <div class="rui-kpi-value">12 ms</div>
+            <div class="rui-kpi-meta"><span class="rui-badge rui-badge-primary">-4 ms</span> vs 24h</div>
+          </div>
+          <div class="rui-kpi-card">
+            <div class="rui-kpi-label">Disk Usage</div>
+            <div class="rui-kpi-value">74%</div>
+            <div class="rui-progress rui-mt-2"><div class="rui-progress-bar warning" style="width:74%"></div></div>
+          </div>
+        </div>
+
+        <div class="rui-grid-2">
+          <div class="rui-card" style="box-shadow:none;">
+            <div class="rui-label">Requests / Day (Bar Chart)</div>
+            <div class="rui-bar-chart">
+              <div class="rui-bar-col"><div class="rui-bar" style="height:45%"></div><span class="rui-bar-label">Mon</span></div>
+              <div class="rui-bar-col"><div class="rui-bar" style="height:70%"></div><span class="rui-bar-label">Tue</span></div>
+              <div class="rui-bar-col"><div class="rui-bar" style="height:55%"></div><span class="rui-bar-label">Wed</span></div>
+              <div class="rui-bar-col"><div class="rui-bar" style="height:90%"></div><span class="rui-bar-label">Thu</span></div>
+              <div class="rui-bar-col"><div class="rui-bar" style="height:78%"></div><span class="rui-bar-label">Fri</span></div>
+              <div class="rui-bar-col"><div class="rui-bar" style="height:40%"></div><span class="rui-bar-label">Sat</span></div>
+              <div class="rui-bar-col"><div class="rui-bar" style="height:62%"></div><span class="rui-bar-label">Sun</span></div>
+            </div>
+          </div>
+          <div class="rui-card" style="box-shadow:none;">
+            <div class="rui-label">CPU Load Trend (SVG Line Graph)</div>
+            <svg class="rui-sparkline" viewBox="0 0 300 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ruiGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,75 L50,60 L100,68 L150,35 L200,48 L250,22 L300,30 L300,100 L0,100 Z" fill="url(#ruiGrad)"/>
+              <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="0,75 50,60 100,68 150,35 200,48 250,22 300,30"/>
+            </svg>
+            <div class="rui-flex rui-justify-between rui-text-muted" style="font-size:.75rem;margin-top:6px;">
+              <span>Peak: 1.42</span><span>Current: 0.61</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MyApps Grid -->
+      <section id="apps" class="rui-card doc-section">
+        <div class="rui-card-header">
+          <h2 class="rui-card-title">MyApps Launcher Grid (Live Search &amp; Filter)</h2>
+        </div>
+        <div class="rui-controls">
+          <div class="rui-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="rui-input" id="appSearch" type="search" placeholder="Search apps...">
+          </div>
+          <div class="rui-filter-group">
+            <button class="rui-filter-btn active" data-filter="all">All</button>
+            <button class="rui-filter-btn" data-filter="ai">AI</button>
+            <button class="rui-filter-btn" data-filter="admin">Admin</button>
+          </div>
+        </div>
+        <div class="rui-app-grid">
+          <a class="rui-app-card" data-category="ai" href="#">
+            <div class="rui-app-icon">⚡</div>
+            <div class="rui-app-meta">
+              <h3 class="rui-app-title">OpenCode</h3>
+              <p class="rui-app-desc">AI coding harness &amp; terminal workspace</p>
+            </div>
+          </a>
+          <a class="rui-app-card" data-category="admin" href="#">
+            <div class="rui-app-icon">🛡️</div>
+            <div class="rui-app-meta">
+              <h3 class="rui-app-title">User Directory</h3>
+              <p class="rui-app-desc">LLDAP accounts, groups &amp; SSO</p>
+            </div>
+          </a>
+          <a class="rui-app-card" data-category="admin" href="#">
+            <div class="rui-app-icon">🐳</div>
+            <div class="rui-app-meta">
+              <h3 class="rui-app-title">Portainer</h3>
+              <p class="rui-app-desc">Docker containers &amp; stack management</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Tables & Alerts -->
+      <section id="tables" class="rui-card doc-section">
+        <div class="rui-card-header">
+          <h2 class="rui-card-title">Alerts &amp; Data Tables</h2>
+        </div>
+        <div class="rui-grid-2 rui-mb-4">
+          <div class="rui-alert rui-alert-info">Info: SSO session active for <strong>rohan</strong>.</div>
+          <div class="rui-alert rui-alert-success">Success: Nginx configuration reloaded cleanly.</div>
+          <div class="rui-alert rui-alert-warning">Warning: Disk usage above 85% on /dev/sda1.</div>
+          <div class="rui-alert rui-alert-danger">Error: Upstream health check timed out.</div>
+        </div>
+        <div class="rui-table-wrap">
+          <table class="rui-table">
+            <thead>
+              <tr><th>Service</th><th>Endpoint</th><th>Status</th><th>Latency</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>OpenCode</strong></td><td class="rui-mono">opencode.rohan.run.place</td><td><span class="rui-badge rui-badge-success">Healthy</span></td><td>8 ms</td></tr>
+              <tr><td><strong>User Admin</strong></td><td class="rui-mono">user.rohan.run.place</td><td><span class="rui-badge rui-badge-success">Healthy</span></td><td>11 ms</td></tr>
+              <tr><td><strong>MyApps</strong></td><td class="rui-mono">myapps.rohan.run.place</td><td><span class="rui-badge rui-badge-primary">Active</span></td><td>6 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Auth Split-Screen Card Preview -->
+      <section id="auth" class="rui-card doc-section">
+        <div class="rui-card-header">
+          <h2 class="rui-card-title">Auth Split-Screen Card (.rui-auth-card)</h2>
+        </div>
+        <div class="rui-auth-card" style="max-width:100%;">
+          <div class="rui-auth-hero">
+            <div>
+              <span class="rui-badge" style="background:rgba(255,255,255,.18);color:#fff;">Firm SSO</span>
+              <h3 style="margin:14px 0 6px;font-size:1.35rem;">rohan.run.place</h3>
+              <p style="margin:0;font-size:.85rem;opacity:.9;">Single sign-on for internal apps, AI agents &amp; infrastructure.</p>
+            </div>
+            <div style="font-size:.75rem;opacity:.8;">Protected by Authelia + 2FA</div>
+          </div>
+          <div class="rui-auth-form">
+            <h3 style="margin:0 0 14px;font-size:1.1rem;">Sign in</h3>
+            <div class="rui-field"><label class="rui-label">Username</label><input class="rui-input" type="text" placeholder="rohan"></div>
+            <div class="rui-field"><label class="rui-label">Password</label><input class="rui-input" type="password" value="••••••••"></div>
+            <button class="rui-btn rui-btn-primary" style="width:100%;" onclick="RunUI.toast('Signed in')">Sign in</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="rui-modal-backdrop" id="demoModal">
+    <div class="rui-modal">
+      <div class="rui-modal-header">
+        <h3 class="rui-card-title">Confirm Action</h3>
+        <button class="rui-btn rui-btn-ghost rui-btn-sm" onclick="RunUI.closeModal('#demoModal')">✕</button>
+      </div>
+      <p class="rui-text-muted" style="font-size:.85rem;margin:0;">This modal uses RunUI's compact 8px radius, backdrop blur, and royal-blue primary action.</p>
+      <div class="rui-modal-footer">
+        <button class="rui-btn rui-btn-secondary" onclick="RunUI.closeModal('#demoModal')">Cancel</button>
+        <button class="rui-btn rui-btn-primary" onclick="RunUI.closeModal('#demoModal');RunUI.toast('Confirmed')">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./run-ui.js"></script>
+  <script>
+    RunUI.filterGrid({
+      inputSelector: '#appSearch',
+      filterSelector: '.rui-filter-btn',
+      cardSelector: '.rui-app-card'
+    });
+    RunUI.initTabs('#demoTabs');
+  </script>
+</body>
+</html>
