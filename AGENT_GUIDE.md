@@ -18,8 +18,13 @@ Always include **RunUI** in `<head>` and before `</body>`:
 1. **Light Enterprise Theme Only:** Background MUST be `#f8fafc` (`--rui-bg`), cards MUST be `#ffffff` (`--rui-surface`) with `1px solid #e2e8f0` (`--rui-border`). **Never** invent dark backgrounds (`#0b0f17`, `#141b27`, etc.) unless explicitly requested.
 2. **Royal Blue Primary Accent:** Always use `#2563eb` (`--rui-primary`) and `#1d4ed8` (`--rui-primary-hover`).
 3. **Typography:** `Plus Jakarta Sans` / `Inter` (loaded automatically by `run-ui.css`).
-4. **Border Radius:** `8px` (`--rui-radius`) for cards, inputs, buttons, and app tiles; `9999px` for status pills (`.rui-badge`).
-5. **No Custom CSS Frameworks Needed:** Use `.rui-*` classes directly. If you add custom styles, reference `var(--rui-*)` CSS variables only.
+4. **Border Radius:** `6px`–`8px` (`--rui-radius` / `--rui-radius-lg`) for cards, inputs, buttons, and app tiles; `9999px` for status pills (`.rui-badge`).
+5. **Tech, Service & Company Logos (Favicon Rule):**
+   - **Internal services** (`*.rohan.run.place`): use the service's own internal favicon/icon (e.g., `https://auth.rohan.run.place/portal/icons/opencode.png` or `https://<service>.rohan.run.place/favicon.ico`).
+   - **External services / companies / tech**: use Google's free gstatic favicon service:
+     `https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://<domain>&size=128`
+   - **Styling:** Render logos inside `.rui-app-icon` or with `.rui-logo` — **no borders, no background box, and a bit larger (`46px`–`56px`)**.
+6. **No Custom CSS Frameworks Needed:** Use `.rui-*` classes directly. If you add custom styles, reference `var(--rui-*)` CSS variables only.
 
 ## 3. Canonical Page Templates
 

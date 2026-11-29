@@ -276,7 +276,10 @@
       <!-- MyApps Grid -->
       <section id="apps" class="rui-card doc-section">
         <div class="rui-card-header">
-          <h2 class="rui-card-title">MyApps Launcher Grid (Live Search &amp; Filter)</h2>
+          <div>
+            <h2 class="rui-card-title">MyApps Launcher Grid (Borderless Favicons &amp; Live Filter)</h2>
+            <p class="rui-card-subtitle">Internal apps use internal favicons; external tech/services use gstatic favicons — no borders, larger 46px icons.</p>
+          </div>
         </div>
         <div class="rui-controls">
           <div class="rui-search-box">
@@ -287,28 +290,29 @@
             <button class="rui-filter-btn active" data-filter="all">All</button>
             <button class="rui-filter-btn" data-filter="ai">AI</button>
             <button class="rui-filter-btn" data-filter="admin">Admin</button>
+            <button class="rui-filter-btn" data-filter="external">External</button>
           </div>
         </div>
         <div class="rui-app-grid">
-          <a class="rui-app-card" data-category="ai" href="#">
-            <div class="rui-app-icon">⚡</div>
+          <a class="rui-app-card" data-category="ai" href="https://opencode.rohan.run.place/">
+            <div class="rui-app-icon"><img src="https://auth.rohan.run.place/portal/icons/opencode.png" alt="OpenCode"></div>
             <div class="rui-app-meta">
               <h3 class="rui-app-title">OpenCode</h3>
               <p class="rui-app-desc">AI coding harness &amp; terminal workspace</p>
             </div>
           </a>
-          <a class="rui-app-card" data-category="admin" href="#">
-            <div class="rui-app-icon">🛡️</div>
+          <a class="rui-app-card" data-category="admin" href="https://user.rohan.run.place/">
+            <div class="rui-app-icon"><img src="https://auth.rohan.run.place/portal/icons/lldap.svg" alt="User Directory"></div>
             <div class="rui-app-meta">
               <h3 class="rui-app-title">User Directory</h3>
               <p class="rui-app-desc">LLDAP accounts, groups &amp; SSO</p>
             </div>
           </a>
-          <a class="rui-app-card" data-category="admin" href="#">
-            <div class="rui-app-icon">🐳</div>
+          <a class="rui-app-card" data-category="external" href="https://github.com/r04nx/run-ui">
+            <div class="rui-app-icon"><img src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://github.com&size=128" alt="GitHub"></div>
             <div class="rui-app-meta">
-              <h3 class="rui-app-title">Portainer</h3>
-              <p class="rui-app-desc">Docker containers &amp; stack management</p>
+              <h3 class="rui-app-title">GitHub (gstatic)</h3>
+              <p class="rui-app-desc">External logo via gstatic free favicon service</p>
             </div>
           </a>
         </div>
